@@ -60,9 +60,10 @@ message EventGroupHierarchy {
     //
     // On create and update, an [EventGroup][] in this hierarchy must specify
     // this key for its own level and every less granular level. Each value must
-    // equal the [entity_id][EventGroup.EntityKey.entity_id] in the corresponding
-    // entry of [EventGroup.entity_path][]. At the [EventGroup][]'s own level, it
-    // must also match the ID in [EventGroup.entity_key][].
+    // equal the [entity_id][EventGroup.EntityKey.entity_id] in the
+    // corresponding entry of [EventGroup.entity_path][]. At the
+    // [EventGroup][]'s own level, it must also match the ID in
+    // [EventGroup.entity_key][].
     string id_entity_metadata_key = 2;
 
     // Exact keys in [EventGroupMetadata.entity_metadata][] owned by this level.
