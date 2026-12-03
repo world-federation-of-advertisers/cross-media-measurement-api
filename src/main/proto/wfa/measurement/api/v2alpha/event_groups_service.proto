@@ -44,16 +44,18 @@ service EventGroups {
 
   // Creates an `EventGroup` defined in the specified `DataProvider`'s system.
   //
-  // If an `EventGroupHierarchy` of the `DataProvider` contains the
-  // `EventGroup`'s `EntityKey.entity_type`, the request must specify
-  // `EventGroup.entity_path`. The path must follow the hierarchy's levels in
-  // order from the root, end at `EventGroup.entity_key`, and agree with the
-  // `id_entity_metadata_key` values in `EventGroupMetadata.entity_metadata`.
-  // A missing or invalid path results in `INVALID_ARGUMENT`.
+  // If `EventGroupHierarchies` serves a hierarchy for the `DataProvider` that
+  // includes the `EventGroup`'s `EntityKey.entity_type`, the request must
+  // specify `EventGroup.entity_path`. The path must follow the hierarchy's
+  // levels in order from the root, end at `EventGroup.entity_key`, and agree
+  // with the `id_entity_metadata_key` values in
+  // `EventGroupMetadata.entity_metadata`. A missing or invalid path results in
+  // `INVALID_ARGUMENT`.
   //
-  // For a non-root `EventGroup`, a non-deleted `EventGroup` for the same
-  // `DataProvider` and `MeasurementConsumer` must already exist at the parent
-  // path. A missing or deleted parent results in `FAILED_PRECONDITION`.
+  // For a non-root `EventGroup` in such a hierarchy, a non-deleted `EventGroup`
+  // for the same `DataProvider` and `MeasurementConsumer` must already exist at
+  // the parent path. A missing or deleted parent results in
+  // `FAILED_PRECONDITION`.
   rpc CreateEventGroup(CreateEventGroupRequest) returns (EventGroup) {
     option (google.api.method_signature) = "parent,event_group";
   }

@@ -268,8 +268,10 @@ message EventGroup {
   // declared by the [EventGroupHierarchy][] which contains this
   // [EventGroup][]'s [entity_type][EntityKey.entity_type].
   //
-  // Required on create when the [EventGroup][] belongs to an
-  // [EventGroupHierarchy][]. Each entry's [entity_id][EntityKey.entity_id]
+  // Required on create when the [EventGroup][]'s
+  // [entity_type][EntityKey.entity_type] is included in an
+  // [EventGroupHierarchy][] served by [EventGroupHierarchies][].
+  // Each entry's [entity_id][EntityKey.entity_id]
   // must match the metadata value at the corresponding level's
   // [id_entity_metadata_key][EventGroupHierarchy.Level.id_entity_metadata_key].
   // The caller cannot change the path on update.
