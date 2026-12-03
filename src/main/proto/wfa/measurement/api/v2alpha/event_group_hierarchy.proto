@@ -53,33 +53,23 @@ message EventGroupHierarchy {
     // results in the same string. It must be distinct from the
     // [entity_type][] of every other [Level][] of every
     // [EventGroupHierarchy][] of the same [DataProvider][].
-    // In the initial implementation, a new level must use a type not used by
-    // existing [EventGroup][]s unless it is the most granular level.
-    // TODO(world-federation-of-advertisers/cross-media-measurement#4545): Allow
-    // existing EventGroups to become ancestors when their first child is
-    // created, preserving their resource names.
     string entity_type = 1;
 
     // The key in [EventGroupMetadata.entity_metadata][] holding the ID of the
     // entity at this level.
     //
-    // Every [EventGroup][] in this hierarchy must specify this key for its own
-    // level and every less granular level. Its value forms one segment of
-    // [EventGroup.entity_path][].
-    //
-    // The value must be a string satisfying the requirements of
-    // [EventGroup.EntityKey.entity_id][]. For an [EventGroup][] at this level,
-    // it must equal the [entity_id][EventGroup.EntityKey.entity_id] in its
-    // [entity_key][EventGroup.entity_key].
+    // On create and update, an [EventGroup][] in this hierarchy must specify
+    // this key for its own level and every less granular level. Each value must
+    // equal the [entity_id][EventGroup.EntityKey.entity_id] in the corresponding
+    // entry of [EventGroup.entity_path][]. At the [EventGroup][]'s own level, it
+    // must also match the ID in [EventGroup.entity_key][].
     string id_entity_metadata_key = 2;
 
-    // Exact keys in [EventGroupMetadata.entity_metadata][] whose values are
-    // copied from descendants onto the [EventGroup][] at this level.
+    // Exact keys in [EventGroupMetadata.entity_metadata][] owned by this level.
     //
-    // Key prefixes have no special meaning. Keys which no [Level][] claims as
-    // its [id_entity_metadata_key][] or in [entity_metadata_keys][] are stored
-    // and returned unchanged where supplied, but are not copied upward.
-    // Conflicting shared ancestor values prevent hierarchy activation.
+    // Each key may be owned by at most one level of the hierarchy. Descendants
+    // inherit the value from their ancestor at the owning level. Key prefixes
+    // have no special meaning.
     repeated string entity_metadata_keys = 3;
   }
 
@@ -88,7 +78,7 @@ message EventGroupHierarchy {
   // A level may be added at the most granular end, leaving existing members'
   // [EventGroup.entity_path][] unchanged. Levels are never reordered, removed,
   // or added at the least granular end, as any of those would rewrite every
-  // path in the hierarchy. Paths for existing [EventGroup][]s of the new type
-  // are backfilled during activation.
+  // path in the hierarchy. See [EventGroup.entity_path][] for how paths of
+  // existing [EventGroup][]s are determined.
   repeated Level levels = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
 }

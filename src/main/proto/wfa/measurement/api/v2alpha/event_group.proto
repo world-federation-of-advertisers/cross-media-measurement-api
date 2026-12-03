@@ -268,23 +268,26 @@ message EventGroup {
   // declared by the [EventGroupHierarchy][] which contains this
   // [EventGroup][]'s [entity_type][EntityKey.entity_type].
   //
-  // This is derived from [EventGroupMetadata.entity_metadata][] and is not
-  // writable. It is empty for an [EventGroup][] whose
-  // [entity_type][EntityKey.entity_type] is not part of any
-  // [EventGroupHierarchy][]. Also empty for a legacy [EventGroup][] without
-  // an [entity_id][EntityKey.entity_id].
-  repeated EntityKey entity_path = 17
-      [(google.api.field_behavior) = OUTPUT_ONLY];
+  // Required on create when the [EventGroup][] belongs to an
+  // [EventGroupHierarchy][]. Each entry's [entity_id][EntityKey.entity_id]
+  // must match the metadata value at the corresponding level's
+  // [id_entity_metadata_key][EventGroupHierarchy.Level.id_entity_metadata_key].
+  // The caller cannot change the path on update.
+  //
+  // For an existing [EventGroup][] created before its type was included in a
+  // hierarchy, the server derives the path from those metadata keys when they
+  // form a valid path. This field is empty if no hierarchy applies or if the
+  // path cannot be derived for such an existing [EventGroup][].
+  repeated EntityKey entity_path = 17 [
+    (google.api.field_behavior) = OPTIONAL,
+    (google.api.field_behavior) = IMMUTABLE
+  ];
 
   // Resource name of the parent of this [EventGroup][] in its hierarchy.
   //
-  // Unset for an [EventGroup][] at the root of a hierarchy, and for one whose
-  // [entity_type][EntityKey.entity_type] is not part of any
-  // [EventGroupHierarchy][]. Also unset for a legacy [EventGroup][] without
-  // an [entity_id][EntityKey.entity_id].
-  //
-  // This is derived from [EventGroupMetadata.entity_metadata][] and is not
-  // writable.
+  // The parent path is [entity_path][] without its final entry. This field is
+  // unset if the [EventGroup][] is a root, has no path, or has no parent at the
+  // parent path.
   string parent_event_group = 18 [
     (google.api.resource_reference).type = "halo.wfanet.org/EventGroup",
     (google.api.field_behavior) = OUTPUT_ONLY

@@ -58,6 +58,11 @@ message EventGroupMetadata {
   // The schema is specific to the ([DataProvider][],
   // [EventGroup.EntityKey.entity_type][]) pair.
   // See [EventGroupHierarchy.Level.id_entity_metadata_key][] for ID rules.
+  //
+  // Writes modify the metadata of this [EventGroup][]. A read of a hierarchy
+  // member returns a merged view. For each key, the value comes from the
+  // non-deleted [EventGroup][] at the owning level in the path, if there is
+  // one. Otherwise, the value comes from this [EventGroup][], if set.
   google.protobuf.Struct entity_metadata = 3
       [(type.future_disposition) = REQUIRED];
 }
