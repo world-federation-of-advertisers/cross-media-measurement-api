@@ -383,6 +383,8 @@ message Measurement {
     message MultimeasurementResult {
       // The cells of one `Query`.
       message QueryResult {
+        reserved 7;
+
         // The `Query.id` that produced these cells, echoed unchanged.
         string query_id = 1 [(google.api.field_behavior) = REQUIRED];
 
@@ -472,11 +474,6 @@ message Measurement {
         // The mechanism used to noise the frequency histogram of every cell
         // of this query.
         ProtocolConfig.NoiseMechanism frequency_noise_mechanism = 6
-            [(google.api.field_behavior) = REQUIRED];
-
-        // The mechanism used to noise the impression count of every cell of
-        // this query.
-        ProtocolConfig.NoiseMechanism impression_noise_mechanism = 7
             [(google.api.field_behavior) = REQUIRED];
 
         // The TrusTEE multimeasurement methodology that computed every cell of
