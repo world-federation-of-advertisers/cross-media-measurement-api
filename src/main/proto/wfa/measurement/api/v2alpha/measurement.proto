@@ -383,8 +383,6 @@ message Measurement {
     message MultimeasurementResult {
       // The cells of one `Query`.
       message QueryResult {
-        reserved 7;
-
         // The `Query.id` that produced these cells, echoed unchanged.
         string query_id = 1 [(google.api.field_behavior) = REQUIRED];
 
