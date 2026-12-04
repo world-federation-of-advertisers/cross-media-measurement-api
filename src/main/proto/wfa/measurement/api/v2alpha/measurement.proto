@@ -437,8 +437,8 @@ message Measurement {
               [(google.api.field_behavior) = REQUIRED];
 
           // Variance of each entry of `frequency_bins`, in the same order and
-          // of the same length. Folding the last bin sums several draws into
-          // it, so the bins need not share a variance.
+          // of the same length. When thresholding folds a noised bin into the
+          // bin below it, their variances are summed.
           //
           // Empty where the variances are not derivable.
           repeated double frequency_bin_variance = 7
