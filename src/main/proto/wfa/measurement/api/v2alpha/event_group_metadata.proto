@@ -53,10 +53,22 @@ message EventGroupMetadata {
     AdMetadata ad_metadata = 2;
   }
 
-  // Metadata for the entity that the [EventGroup][] represents.
+  // Client-supplied metadata for the entity that the [EventGroup][] represents.
   //
   // The schema is specific to the ([DataProvider][],
   // [EventGroup.EntityKey.entity_type][]) pair.
+  // See [EventGroupHierarchy.Level.id_entity_metadata_key][] for ID rules.
+  //
+  // Returned as supplied by the client, including when unset.
   google.protobuf.Struct entity_metadata = 3
       [(type.future_disposition) = REQUIRED];
+
+  // Effective metadata for an [EventGroup][] in a hierarchy.
+  //
+  // For a key with a non-deleted [EventGroup][] at its owning level in the
+  // path, that [EventGroup][] determines the key's value or absence. All other
+  // keys come from this [EventGroup][]'s [entity_metadata][].
+  // Unset when no hierarchy applies or the [EventGroup][] has no valid path.
+  google.protobuf.Struct effective_entity_metadata = 4
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 }
