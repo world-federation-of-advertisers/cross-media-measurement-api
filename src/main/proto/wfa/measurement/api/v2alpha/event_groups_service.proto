@@ -31,11 +31,6 @@ option java_outer_classname = "EventGroupsServiceProto";
 option go_package = "github.com/world-federation-of-advertisers/cross-media-measurement/cmms/apiv2alpha/cmmspb";
 
 // Service for interacting with `EventGroup` resources.
-//
-// Hierarchy writes atomically update ancestors' `media_types` and
-// `data_availability_interval` from non-deleted children. Media types are the
-// union of the children's media types. The availability interval spans from
-// the earliest start to the latest end, including gaps.
 service EventGroups {
   // Returns the `EventGroup` with the specified resource key.
   rpc GetEventGroup(GetEventGroupRequest) returns (EventGroup) {
@@ -44,18 +39,7 @@ service EventGroups {
 
   // Creates an `EventGroup` defined in the specified `DataProvider`'s system.
   //
-  // If `EventGroupHierarchies` serves a hierarchy for the `DataProvider` that
-  // includes the `EventGroup`'s `EntityKey.entity_type`, the request must
-  // specify `EventGroup.entity_path`. The path must follow the hierarchy's
-  // levels in order from the root, end at `EventGroup.entity_key`, and agree
-  // with the `id_entity_metadata_key` values in
-  // `EventGroupMetadata.entity_metadata`. A missing or invalid path results in
-  // `INVALID_ARGUMENT`.
-  //
-  // For a non-root `EventGroup` in such a hierarchy, a non-deleted `EventGroup`
-  // for the same `DataProvider` and `MeasurementConsumer` must already exist at
-  // the parent path. A missing or deleted parent results in
-  // `FAILED_PRECONDITION`.
+  // See `EventGroup.entity_path` for hierarchy requirements.
   rpc CreateEventGroup(CreateEventGroupRequest) returns (EventGroup) {
     option (google.api.method_signature) = "parent,event_group";
   }
