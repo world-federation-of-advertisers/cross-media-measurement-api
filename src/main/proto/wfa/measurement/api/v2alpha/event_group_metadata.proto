@@ -59,16 +59,21 @@ message EventGroupMetadata {
   // [EventGroup.EntityKey.entity_type][]) pair.
   // See [EventGroupHierarchy.Level.id_entity_metadata_key][] for ID rules.
   //
-  // Returned as supplied by the client, including when unset.
+  // Returned as supplied by the client.
   google.protobuf.Struct entity_metadata = 3
       [(type.future_disposition) = REQUIRED];
 
-  // Effective metadata for an [EventGroup][] in a hierarchy.
+  // Effective metadata for an [EventGroup][].
   //
-  // For a key with a non-deleted [EventGroup][] at its owning level in the
-  // path, that [EventGroup][] determines the key's value or absence. All other
-  // keys come from this [EventGroup][]'s [entity_metadata][].
-  // Unset when no hierarchy applies or the [EventGroup][] has no valid path.
+  // Combines this [EventGroup][]'s [entity_metadata][] with values from its
+  // non-deleted ancestors. Each ancestor contributes the keys that are both
+  // present in its [entity_metadata][] and listed in its level's
+  // [entity_metadata_keys][EventGroupHierarchy.Level.entity_metadata_keys].
+  // An ancestor's value takes precedence over the local value for the same key.
+  //
+  // Set whenever [entity_metadata][] is set or an ancestor contributes a key.
+  // With only local metadata, this equals [entity_metadata][], including for
+  // [EventGroup][]s outside a hierarchy.
   google.protobuf.Struct effective_entity_metadata = 4
       [(google.api.field_behavior) = OUTPUT_ONLY];
 }

@@ -1,13 +1,31 @@
-# Updating hierarchy metadata
+# EventGroup hierarchies
 
-For an EventGroup that predates its hierarchy, the server derives `entity_path`
-from its configured metadata ID keys when they form a valid path. The
-`parent_event_group_in` and `entity_path_starts_with` filters use the derived
-path and exclude EventGroups without a valid path.
+An `EventGroup` belongs to an `EventGroupHierarchy` when its
+`entity_key.entity_type` matches the `entity_type` of a level defined by its
+`DataProvider`. The `EventGroup` is at that level. Members with valid
+`entity_path` values form trees scoped to a `DataProvider` and a
+`MeasurementConsumer`. A tree's root is at the least granular level. Each
+`EventGroup` in a tree roots a subtree consisting of itself and its
+descendants.
 
-Suppose the brand level owns `brand_name`. A campaign can store `brand_name`
-as `"Local name"` and still read that value in `entity_metadata`. If the brand
-EventGroup sets it to `"Acme"`, the campaign reads `"Acme"` in
-`effective_entity_metadata`. To rename the brand, update `brand_name` on the
-brand EventGroup with `UpdateEventGroup`. If the brand is missing or deleted,
-the campaign's effective value falls back to `"Local name"`.
+## EventGroups created before a hierarchy applies
+
+When an `EventGroup` predates the inclusion of its entity type in a hierarchy,
+the server derives its `entity_path` from the configured metadata ID keys if
+they form a valid path. The `parent_event_group_in` and
+`entity_path_starts_with` filters on `ListEventGroups` use the derived path and
+exclude resources without a valid path.
+
+## Updating hierarchy metadata
+
+The `entity_metadata_keys` of an `EventGroupHierarchy.Level` identify the keys
+owned by that level. The values an `EventGroup` at the owning level supplies
+for those keys in `entity_metadata` are canonical within its subtree.
+
+`effective_entity_metadata` starts with the `EventGroup`'s local metadata.
+Values present in a non-deleted ancestor's `entity_metadata` take precedence
+for keys owned by that ancestor's level. If the owning ancestor is missing,
+deleted, or omits the key, the local value is used when present.
+
+To change a canonical value for a subtree, use `UpdateEventGroup` to update
+the key on the `EventGroup` at the owning level.
