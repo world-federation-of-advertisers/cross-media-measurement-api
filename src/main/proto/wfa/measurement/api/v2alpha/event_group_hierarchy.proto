@@ -1,0 +1,85 @@
+// Copyright 2026 The Cross-Media Measurement Authors
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package wfa.measurement.api.v2alpha;
+
+import "google/api/field_behavior.proto";
+import "google/api/resource.proto";
+
+option java_package = "org.wfanet.measurement.api.v2alpha";
+option java_multiple_files = true;
+option java_outer_classname = "EventGroupHierarchyProto";
+option go_package = "github.com/world-federation-of-advertisers/cross-media-measurement/cmms/apiv2alpha/cmmspb";
+
+// An ordered nesting of entity types for a [DataProvider][]'s [EventGroup][]s.
+//
+// Read-only. The contents are supplied by operator configuration, not written
+// through this API.
+//
+// A [DataProvider][] may have more than one [EventGroupHierarchy][]. Every
+// [entity_type][EventGroup.EntityKey.entity_type] belongs to exactly one of
+// them, so the hierarchy containing an [EventGroup][] is determined by its
+// [EventGroup.entity_key][].
+message EventGroupHierarchy {
+  option (google.api.resource) = {
+    type: "halo.wfanet.org/EventGroupHierarchy"
+    pattern: "dataProviders/{data_provider}/eventGroupHierarchies/{event_group_hierarchy}"
+    singular: "eventGroupHierarchy"
+    plural: "eventGroupHierarchies"
+  };
+
+  // Resource name.
+  string name = 1 [(google.api.field_behavior) = IDENTIFIER];
+
+  // A single level of an [EventGroupHierarchy][].
+  message Level {
+    // The [EventGroup.EntityKey.entity_type][] of [EventGroup][]s at this
+    // level.
+    //
+    // This must be a URL-safe string, such that URL-encoding or -decoding
+    // results in the same string. It must be distinct from the
+    // [entity_type][] of every other [Level][] of every
+    // [EventGroupHierarchy][] of the same [DataProvider][].
+    string entity_type = 1 [(google.api.field_behavior) = REQUIRED];
+
+    // The key in [EventGroupMetadata.entity_metadata][] holding the ID of the
+    // entity at this level.
+    //
+    // An [EventGroup][] in this hierarchy must contain the configured ID key
+    // for its own level and every less granular level. Each value must match
+    // the corresponding [entity_id][EventGroup.EntityKey.entity_id] in
+    // [EventGroup.entity_path][]. The value for the [EventGroup][]'s own level
+    // must also match the ID in [EventGroup.entity_key][]. Metadata updates
+    // must preserve these matches and the existing path.
+    string id_entity_metadata_key = 2 [(google.api.field_behavior) = REQUIRED];
+
+    // Exact keys in [EventGroupMetadata.entity_metadata][] owned by this level.
+    //
+    // Each key may be owned by at most one level of the hierarchy. Descendants
+    // inherit the value from their ancestor at the owning level. Key prefixes
+    // have no special meaning.
+    repeated string entity_metadata_keys = 3;
+  }
+
+  // The levels of this hierarchy, least granular first.
+  //
+  // A level may be added at the most granular end, leaving existing members'
+  // [EventGroup.entity_path][] unchanged. Levels are never reordered, removed,
+  // or added at the least granular end, as any of those would rewrite every
+  // path in the hierarchy. See [EventGroup.entity_path][] for how paths of
+  // existing [EventGroup][]s are determined.
+  repeated Level levels = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
+}
