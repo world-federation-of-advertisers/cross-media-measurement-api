@@ -57,6 +57,12 @@ message FulfillRequisitionRequest {
     // 1. The `data` in `measurement_spec` from the `Requisition`.
     // 2. The SHA256 hash of `encrypted_requisition_spec` from the
     //    `Requisition`.
+    //
+    // For a multimeasurement `Requisition`, it is instead the SHA256
+    // hash of the concatenation of:
+    // 1. The serialized `unsigned_measurement_spec` from the `Requisition`.
+    // 2. The SHA256 hash of the serialized `requisition_spec` from the
+    //    `Requisition`.
     bytes requisition_fingerprint = 2 [(google.api.field_behavior) = REQUIRED];
 
     // The `nonce` value from the `encrypted_requisition_spec`.
