@@ -58,12 +58,10 @@ message FulfillRequisitionRequest {
     // 2. The SHA256 hash of `encrypted_requisition_spec` from the
     //    `Requisition`.
     //
-    // For a multimeasurement `Requisition`, it is instead the SHA256
-    // hash of the concatenation of:
-    // 1. The `serialized_measurement_spec` from the `Requisition`.
-    // 2. The SHA256 hash of the `serialized_requisition_spec` from the
-    //    `Requisition`.
-    bytes requisition_fingerprint = 2 [(google.api.field_behavior) = REQUIRED];
+    // Required if the `Requisition` has an `encrypted_requisition_spec`. Must
+    // not be set for a multimeasurement `Requisition`, which the Duchy
+    // identifies by `name` alone.
+    bytes requisition_fingerprint = 2 [(google.api.field_behavior) = OPTIONAL];
 
     // The `nonce` value from the `encrypted_requisition_spec`.
     //
