@@ -297,12 +297,10 @@ message ListEventGroupsRequest {
     // paths, so any prefix matches nothing.
     repeated EventGroup.EntityKey entity_path_starts_with = 13;
 
-    // Exclusive lower bound on the latest update time, including deletion.
+    // Exclusive lower bound on [EventGroup.update_time][].
     google.protobuf.Timestamp updated_after = 14
         [(google.api.field_behavior) = OPTIONAL];
-    // Exclusive upper bound on the latest update time, including deletion.
-    // Use a past time and keep both bounds fixed while paging.
-    // For the next sync, set updated_after earlier than this updated_before.
+    // Exclusive upper bound on [EventGroup.update_time][].
     google.protobuf.Timestamp updated_before = 15
         [(google.api.field_behavior) = OPTIONAL];
   }
@@ -324,8 +322,8 @@ message ListEventGroupsRequest {
       // [start_time][google.type.Interval.start_time] of
       // [EventGroup.data_availability_interval][].
       DATA_AVAILABILITY_START_TIME = 1;
-      // Latest update time, including deletion. Equal times are ordered by
-      // EventGroup ID, then DataProvider ID.
+      // [EventGroup.update_time][]. Equal times are ordered by EventGroup ID,
+      // then DataProvider ID, from [EventGroup.name][].
       UPDATE_TIME = 2;
     }
     // Field to order by.

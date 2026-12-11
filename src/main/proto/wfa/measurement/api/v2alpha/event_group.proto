@@ -19,6 +19,7 @@ package wfa.measurement.api.v2alpha;
 import "google/api/field_behavior.proto";
 import "google/api/resource.proto";
 import "google/protobuf/any.proto";
+import "google/protobuf/timestamp.proto";
 import "google/type/interval.proto";
 import "wfa/measurement/api/v2alpha/crypto.proto";
 import "wfa/measurement/api/v2alpha/date_interval.proto";
@@ -303,4 +304,9 @@ message EventGroup {
 
   // Whether this [EventGroup][] has any non-deleted children.
   bool has_children = 19 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // Time of the latest change to this [EventGroup][].
+  // Set when the EventGroup is created, updated, or deleted.
+  google.protobuf.Timestamp update_time = 20
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 }
