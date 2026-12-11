@@ -138,6 +138,28 @@ message Requisition {
     (google.api.field_behavior) = IMMUTABLE
   ];
 
+  // Serialized `unsigned_measurement_spec`.
+  //
+  // Set only for a multimeasurement `Requisition`. These are the exact bytes
+  // that the `requisition_fingerprint` in a `FulfillRequisitionRequest` is
+  // computed over, so use them as is rather than serializing
+  // `unsigned_measurement_spec` again.
+  bytes serialized_measurement_spec = 21 [
+    (google.api.field_behavior) = OUTPUT_ONLY,
+    (google.api.field_behavior) = IMMUTABLE
+  ];
+
+  // Serialized `requisition_spec`.
+  //
+  // Set only for a multimeasurement `Requisition`. These are the exact bytes
+  // that the `requisition_fingerprint` in a `FulfillRequisitionRequest` is
+  // computed over, so use them as is rather than serializing
+  // `requisition_spec` again.
+  bytes serialized_requisition_spec = 22 [
+    (google.api.field_behavior) = OUTPUT_ONLY,
+    (google.api.field_behavior) = IMMUTABLE
+  ];
+
   // Deprecated: Use `encrypted_requisition_spec`.
   //
   // Denormalized `encrypted_requisition_spec.ciphertext` from the corresponding

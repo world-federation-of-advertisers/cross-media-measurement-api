@@ -60,15 +60,19 @@ message FulfillRequisitionRequest {
     //
     // For a multimeasurement `Requisition`, it is instead the SHA256
     // hash of the concatenation of:
-    // 1. The serialized `unsigned_measurement_spec` from the `Requisition`.
-    // 2. The SHA256 hash of the serialized `requisition_spec` from the
+    // 1. The `serialized_measurement_spec` from the `Requisition`.
+    // 2. The SHA256 hash of the `serialized_requisition_spec` from the
     //    `Requisition`.
     bytes requisition_fingerprint = 2 [(google.api.field_behavior) = REQUIRED];
 
     // The `nonce` value from the `encrypted_requisition_spec`.
+    //
+    // Required if the `Requisition` has an `encrypted_requisition_spec`. Must
+    // not be set for a multimeasurement `Requisition`, whose `requisition_spec`
+    // carries no nonce.
     // (-- api-linter: core::0141::forbidden-types=disabled
     //     aip.dev/not-precedent: This is a random 64-bit value. --)
-    fixed64 nonce = 3 [(google.api.field_behavior) = REQUIRED];
+    fixed64 nonce = 3 [(google.api.field_behavior) = OPTIONAL];
 
     // The protocol config of the Computation. This is used to validate that
     // EDPs and the MPC are using the same protocol config.
