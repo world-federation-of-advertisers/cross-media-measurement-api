@@ -181,6 +181,6 @@ message Query {
   ];
 
   // Counts above this fold into the top bin of the frequency histogram.
-  // Required, and greater than 0.
+  // Required, and in 1..127, as a vector holds at most 127 per VID.
   int32 max_frequency = 5 [(google.api.field_behavior) = REQUIRED];
 }
