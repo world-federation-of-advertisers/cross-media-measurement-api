@@ -583,12 +583,22 @@ proto_library(
     strip_import_prefix = IMPORT_PREFIX,
     deps = [
         ":crypto_proto",
-        ":measurement_proto",
         ":protocol_config_proto",
         ":requisition_proto",
+        ":trus_tee_v2_fulfillment_spec_proto",
         "@com_google_googleapis//google/api:client_proto",
         "@com_google_googleapis//google/api:field_behavior_proto",
         "@com_google_googleapis//google/api:resource_proto",
+    ],
+)
+
+proto_library(
+    name = "trus_tee_v2_fulfillment_spec_proto",
+    srcs = ["trus_tee_v2_fulfillment_spec.proto"],
+    strip_import_prefix = IMPORT_PREFIX,
+    deps = [
+        ":measurement_proto",
+        "@com_google_googleapis//google/api:field_behavior_proto",
     ],
 )
 
