@@ -128,8 +128,9 @@ message Requisition {
     (type.future_disposition) = DEPRECATED
   ];
 
-  // Denormalized `requisition_spec` field from the corresponding
-  // `Measurement.MultiMeasurement.Vector` in `measurement`.
+  // `RequisitionSpec` of the corresponding
+  // `Measurement.MultiMeasurement.Vector` in `measurement`, with one entry for
+  // each of the `EventGroup`s that it covers.
   //
   // In plaintext. Set only for a multi-measurement `Requisition`, whose
   // fulfillment carries no nonce.
