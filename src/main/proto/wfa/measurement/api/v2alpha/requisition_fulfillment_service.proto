@@ -186,7 +186,7 @@ message FulfillRequisitionRequest {
       int64 population_spec_fingerprint = 3;
     }
 
-    // Protocol specified values for TrusTEE multimeasurement.
+    // Protocol specified values for TrusTEE multi-measurement.
     message TrusTeeV2 {
       // The TrusTEE parameters, which v2 does not change.
       TrusTee trus_tee = 1 [(google.api.field_behavior) = REQUIRED];
@@ -239,7 +239,7 @@ message FulfillRequisitionRequest {
       // TrusTEE protocol.
       TrusTee trus_tee = 8;
 
-      // TrusTEE multimeasurement protocol.
+      // TrusTEE multi-measurement protocol.
       TrusTeeV2 trus_tee_v2 = 9;
     }
 

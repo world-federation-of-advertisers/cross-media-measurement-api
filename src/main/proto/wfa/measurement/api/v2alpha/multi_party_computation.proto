@@ -29,7 +29,7 @@ message LiquidLegionsV2Methodology {}
 // Configuration for the Reach-Only Liquid Legions v2 methodology.
 message ReachOnlyLiquidLegionsV2Methodology {}
 
-// Configuration for the TrusTEE multimeasurement methodology.
+// Configuration for the TrusTEE multi-measurement methodology.
 message TrusTeeV2Methodology {}
 
 // Configuration for the Honest Majority Share Shuffle methodology.

@@ -101,7 +101,7 @@ message DataProvider {
     // Whether the DETERMINISTIC_TRUNCATED_LAPLACE noise mechanism is supported.
     bool noise_mechanism_deterministic_truncated_laplace_supported = 4;
 
-    // Whether the TrusTEE multimeasurement protocol is supported.
+    // Whether the TrusTEE multi-measurement protocol is supported.
     //
     // The Kingdom only issues `Requisition`s of that protocol to a
     // `DataProvider` that sets this.

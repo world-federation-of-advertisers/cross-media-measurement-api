@@ -119,7 +119,7 @@ message Requisition {
   // Denormalized `encrypted_requisition_spec` field from the corresponding
   // `DataProviderEntry` in `measurement`.
   //
-  // A multimeasurement `Requisition` sets `requisition_spec` instead.
+  // A multi-measurement `Requisition` sets `requisition_spec` instead.
   //
   // This field will be deprecated in a future release.
   EncryptedMessage encrypted_requisition_spec = 14 [
@@ -129,9 +129,9 @@ message Requisition {
   ];
 
   // Denormalized `requisition_spec` field from the corresponding
-  // `Measurement.Multimeasurement.Vector` in `measurement`.
+  // `Measurement.MultiMeasurement.Vector` in `measurement`.
   //
-  // In plaintext. Set only for a multimeasurement `Requisition`, whose
+  // In plaintext. Set only for a multi-measurement `Requisition`, whose
   // fulfillment carries no nonce.
   RequisitionSpec requisition_spec = 19 [
     (google.api.field_behavior) = OUTPUT_ONLY,
@@ -173,7 +173,7 @@ message Requisition {
     // Information for the TrusTEE protocol.
     message TrusTee {}
 
-    // Information for the TrusTEE multimeasurement protocol.
+    // Information for the TrusTEE multi-measurement protocol.
     message TrusTeeV2 {}
 
     // Value of a map entry.
@@ -200,7 +200,7 @@ message Requisition {
         // Information for the TrusTEE protocol.
         TrusTee trus_tee = 5;
 
-        // Information for the TrusTEE multimeasurement protocol.
+        // Information for the TrusTEE multi-measurement protocol.
         TrusTeeV2 trus_tee_v2 = 6;
       }
     }
