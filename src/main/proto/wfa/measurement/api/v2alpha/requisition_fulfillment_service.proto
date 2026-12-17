@@ -195,16 +195,16 @@ message FulfillRequisitionRequest {
       //
       // These carry the same protection as the frequency vector itself, so
       // which field is set follows [TrusTee.data_format][].
-      oneof details {
+      oneof spec {
         // Values in plaintext.
         //
         // May only be set if [TrusTee.data_format][] is
         // [TrusTee.DataFormat.FREQUENCY_VECTOR][].
-        TrusTeeV2FulfillmentSpec fulfillment_details = 2;
+        TrusTeeV2FulfillmentSpec fulfillment_spec = 2;
 
         // Values encrypted with the same Data Encryption Key as the frequency
-        // vector, so the `Duchy` cannot read them. The decrypted message is a
-        // [TrusTeeV2FulfillmentSpec][].
+        // vector, so the `Duchy` can only read them inside the TEE. The
+        // decrypted message is a [TrusTeeV2FulfillmentSpec][].
         //
         // The associated data is [EncryptedMessage.type_url][] encoded as
         // UTF-8, while the frequency vector is encrypted with empty associated
@@ -213,7 +213,7 @@ message FulfillRequisitionRequest {
         //
         // May only be set if [TrusTee.data_format][] is
         // [TrusTee.DataFormat.ENCRYPTED_FREQUENCY_VECTOR][].
-        EncryptedMessage encrypted_fulfillment_details = 3;
+        EncryptedMessage encrypted_fulfillment_spec = 3;
       }
     }
 

@@ -34,6 +34,8 @@ message TrusTeeV2FulfillmentSpec {
   // frequency vector. Its `methodology` carries either the per-user clip the
   // TEE needs in order to noise the value, or the variance when the
   // `DataProvider` has already noised it.
-  Measurement.Result.Impression impression = 1
-      [(google.api.field_behavior) = OPTIONAL];
+  Measurement.Result.Impression impression = 1 [
+    (google.api.field_behavior) = OPTIONAL,
+    (google.api.field_behavior) = IMMUTABLE
+  ];
 }
