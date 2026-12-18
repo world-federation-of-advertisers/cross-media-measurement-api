@@ -78,8 +78,9 @@ message RequisitionSpec {
   // This is serialized so it can be compared with the same field in
   // `MeasurementSpec`.
   //
-  // Required for new requests. If not specified, use
-  // `serialized_measurement_public_key`.
+  // Must not be set for a multi-measurement, whose `MeasurementSpec` has no
+  // public key. Required for other new requests. If not specified for another
+  // type, use `serialized_measurement_public_key`.
   google.protobuf.Any measurement_public_key = 6
       [(google.api.field_behavior) = IMMUTABLE];
 

@@ -36,7 +36,8 @@ message MeasurementSpec {
   // This is serialized so it can be compared with the same field in
   // `RequisitionSpec`.
   //
-  // Required for new requests. If not specified, use
+  // Must not be set if `multi` is set, as nothing is encrypted to it. Required
+  // for other new requests. If not specified for another type, use
   // `serialized_measurement_public_key`.
   google.protobuf.Any measurement_public_key = 10;
 
@@ -133,7 +134,7 @@ message MeasurementSpec {
   // Parameters for a population measurement.
   message Population {}
 
-  // Parameters for a multimeasurement.
+  // Parameters for a multi-measurement.
   //
   // What the Kingdom fans out lives on the `Measurement`, which the
   // `DataProvider` never sees, so this carries nothing itself.
@@ -151,7 +152,7 @@ message MeasurementSpec {
     Reach reach = 7;
     // Parameters for a population-only measurement.
     Population population = 8;
-    // Parameters for a multimeasurement.
+    // Parameters for a multi-measurement.
     MultiMeasurementSpec multi = 12;
   }
 
