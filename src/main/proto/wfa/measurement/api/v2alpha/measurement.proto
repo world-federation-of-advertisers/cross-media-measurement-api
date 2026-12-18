@@ -144,6 +144,35 @@ message Measurement {
   // Parameters for a multi-measurement: one base vector per `Vector`, each
   // fulfilled by its own `Requisition`, and a set of `Query`s over them.
   message MultiMeasurement {
+    // A list of `EventGroup`s that the `Vector`s of one `DataProvider` can
+    // share.
+    message EventGroupList {
+      // What `BaseVectorSpec.event_group_list` references. Assigned by the
+      // `MeasurementConsumer`. Distinct across the `event_group_lists` of the
+      // same `DataProviderVectors`.
+      optional int32 index = 1 [(google.api.field_behavior) = REQUIRED];
+
+      // Resource names of the `EventGroup`s, without duplicates. All of them
+      // must belong to the `DataProvider` of the `DataProviderVectors`.
+      repeated string event_groups = 2 [
+        (google.api.resource_reference).type = "halo.wfanet.org/EventGroup",
+        (google.api.field_behavior) = REQUIRED,
+        (google.api.field_behavior) = UNORDERED_LIST
+      ];
+    }
+
+    // The events that one base vector counts.
+    message BaseVectorSpec {
+      // The `EventGroupList.index` of the `EventGroup`s to count, from the
+      // `event_group_lists` of the same `DataProviderVectors`.
+      optional int32 event_group_list = 1
+          [(google.api.field_behavior) = REQUIRED];
+
+      // Parameters that apply to every `EventGroup` in the list.
+      RequisitionSpec.EventGroupEntry.Value event_group_params = 2
+          [(google.api.field_behavior) = REQUIRED];
+    }
+
     // One `Requisition`, whose fulfillment returns one base vector.
     message Vector {
       // What `VectorSet.base_vectors` references. Assigned by the
@@ -151,9 +180,17 @@ message Measurement {
       // `n` is the total number of `Vector`s across `data_provider_vectors`.
       optional int32 index = 1 [(google.api.field_behavior) = REQUIRED];
 
-      // The `RequisitionSpec` for this vector, in plaintext.
-      RequisitionSpec requisition_spec = 2
-          [(google.api.field_behavior) = REQUIRED];
+      // Deprecated: Use `base_vector_spec` instead.
+      //
+      // The `RequisitionSpec` for this vector, in plaintext. Exactly one of
+      // `requisition_spec` and `base_vector_spec` must be set.
+      RequisitionSpec requisition_spec = 2 [deprecated = true];
+
+      // The events that this vector counts. The `DataProvider` receives them as
+      // the `RequisitionSpec` of the `Requisition`, with one entry per
+      // `EventGroup`. Exactly one of `requisition_spec` and `base_vector_spec`
+      // must be set.
+      BaseVectorSpec base_vector_spec = 3;
     }
 
     // One `DataProvider` and every `Vector` it fulfills.
@@ -170,6 +207,13 @@ message Measurement {
       // The `Vector`s this `DataProvider` fulfills.
       repeated Vector vectors = 2 [
         (google.api.field_behavior) = REQUIRED,
+        (google.api.field_behavior) = UNORDERED_LIST
+      ];
+
+      // The `EventGroupList`s that `vectors` reference. Required if any of them
+      // has a `base_vector_spec`.
+      repeated EventGroupList event_group_lists = 3 [
+        (google.api.field_behavior) = OPTIONAL,
         (google.api.field_behavior) = UNORDERED_LIST
       ];
     }
