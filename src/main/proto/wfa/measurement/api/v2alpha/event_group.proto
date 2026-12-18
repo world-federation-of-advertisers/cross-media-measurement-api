@@ -239,9 +239,9 @@ message EventGroup {
     // results in the same string.
     //
     // The combination of [entity_type][] and [entity_id][] must be unique
-    // across all [EventGroup][]s for the parent ([DataProvider][],
+    // across `ACTIVE` [EventGroup][]s for the parent ([DataProvider][],
     // [MeasurementConsumer][]) pair. An account and a campaign may both use ID
-    // "123", but two campaigns may not.
+    // "123", but two active campaigns may not.
     //
     // A [DataProvider][] whose IDs are unique only within a parent entity must
     // supply IDs that are unique within each entity type.
@@ -250,8 +250,10 @@ message EventGroup {
   // Entity in the [DataProvider][]'s system that this [EventGroup][]
   // represents.
   //
-  // If specified, this must be unique across all [EventGroup][]s for the
-  // parent ([DataProvider][], [MeasurementConsumer][]) pair.
+  // Once assigned, the key cannot change. It must be unique across `ACTIVE`
+  // [EventGroup][]s for the parent ([DataProvider][], [MeasurementConsumer][])
+  // pair. A deleted [EventGroup][] retains its key and [entity_path][]. A new
+  // [EventGroup][] can reuse both under a different resource name.
   //
   // For an [EventGroup][] in a hierarchy, the value in
   // [EventGroupMetadata.entity_metadata][] at its level's
@@ -301,6 +303,8 @@ message EventGroup {
     (google.api.field_behavior) = OUTPUT_ONLY
   ];
 
-  // Whether this [EventGroup][] has any non-deleted children.
+  // Whether this [EventGroup][] has any `ACTIVE` children.
+  // Deleting its last active child clears this flag and preserves the parent's
+  // declared [media_types][] and [data_availability_interval][].
   bool has_children = 19 [(google.api.field_behavior) = OUTPUT_ONLY];
 }
