@@ -36,9 +36,9 @@ message TrusTeeV2FulfillmentSpec {
   // and no population filter when every contributing vector has one.
   // Otherwise, it computes impressions from the frequency vectors.
   //
-  // Its `methodology` carries either the per-user clip the TEE needs in order
-  // to noise the value, or the variance when the `DataProvider` has already
-  // noised it.
+  // The Mill uses the value as sent and adds no noise to it. If the
+  // `DataProvider` has added noise, the Mill uses the variance in its
+  // `methodology` or computes it from the per-user clip there.
   Measurement.Result.Impression impression = 1 [
     (google.api.field_behavior) = OPTIONAL,
     (google.api.field_behavior) = IMMUTABLE
