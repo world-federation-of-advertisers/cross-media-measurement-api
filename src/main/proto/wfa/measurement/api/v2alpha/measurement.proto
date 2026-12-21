@@ -182,6 +182,10 @@ message Measurement {
 
       // Deprecated: Use `base_vector_spec` instead.
       //
+      // TODO(world-federation-of-advertisers/cross-media-measurement-api#328):
+      // Remove this field and make `base_vector_spec` and `event_group_lists`
+      // required once the Kingdom and Reporting use them.
+      //
       // The `RequisitionSpec` for this vector, in plaintext. Exactly one of
       // `requisition_spec` and `base_vector_spec` must be set.
       RequisitionSpec requisition_spec = 2 [deprecated = true];
