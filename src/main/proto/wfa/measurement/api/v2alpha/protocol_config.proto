@@ -52,7 +52,7 @@ message ProtocolConfig {
     REACH = 4;
     // Population
     POPULATION = 5;
-    // Multimeasurement.
+    // Multi-measurement.
     MULTI = 6;
   }
   // The type of measurement that this protocol computes.
@@ -223,7 +223,7 @@ message ProtocolConfig {
     int32 ring_modulus = 3;
   }
 
-  // Configuration for the TrusTEE multimeasurement protocol.
+  // Configuration for the TrusTEE multi-measurement protocol.
   //
   // The Kingdom issues several `Requisition`s per `DataProvider`, each carrying
   // its own `RequisitionSpec`. This message carries no fields today. The
@@ -332,7 +332,7 @@ message ProtocolConfig {
       // frequency vector.
       TrusTee trus_tee = 5;
 
-      // TrusTEE multimeasurement protocol.
+      // TrusTEE multi-measurement protocol.
       //
       // May only be set when the measurement type is MULTI. `Requisition`s of
       // this protocol are fulfilled by calling

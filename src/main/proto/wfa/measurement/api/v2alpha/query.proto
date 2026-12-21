@@ -44,7 +44,7 @@ message PopulationAttributeValue {
 // each party, and would leave [VidFilter.ReachClause.unreached_set][] unable
 // to exclude a party at all without becoming repeated itself.
 message VectorSet {
-  // Values of [Measurement.Multimeasurement.Vector.index][], distinct.
+  // Values of [Measurement.MultiMeasurement.Vector.index][], distinct.
   repeated int32 base_vectors = 1 [
     (google.api.field_behavior) = REQUIRED,
     (google.api.field_behavior) = UNORDERED_LIST
@@ -95,7 +95,7 @@ message VidFilter {
       [(google.api.field_behavior) = OPTIONAL];
 }
 
-// One query over the base vectors of a multimeasurement, read as:
+// One query over the base vectors of a multi-measurement, read as:
 //
 //   SELECT reach, frequency, impressions
 //   FROM summands WHERE vid_filter GROUP BY grouping_paths
@@ -153,9 +153,9 @@ message VidFilter {
 //   max_frequency: 10
 message Query {
   // Identifier echoed on
-  // [Measurement.Result.MultimeasurementResult.QueryResult.query_id][] by
+  // [Measurement.Result.MultiMeasurementResult.QueryResult.query_id][] by
   // the results this query produces. Opaque to the Kingdom and the Duchy.
-  // Required, and distinct within a multimeasurement.
+  // Required, and distinct within a multi-measurement.
   string id = 1 [(google.api.field_behavior) = REQUIRED];
 
   // FROM. Whose counts to add for a VID that passes [vid_filter][].

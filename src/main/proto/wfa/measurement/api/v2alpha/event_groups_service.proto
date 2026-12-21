@@ -199,10 +199,10 @@ message ListEventGroupsRequest {
   //
   // If unspecified, at most 10 resources will be returned. The maximum value is
   // 2000; values above this will be coerced to the maximum.
-  int32 page_size = 2;
+  int32 page_size = 2 [(google.api.field_behavior) = OPTIONAL];
   // A token from a previous call, specified to retrieve the next page. See
   // https://aip.dev/158.
-  string page_token = 3;
+  string page_token = 3 [(google.api.field_behavior) = OPTIONAL];
 
   // Structured filter criteria.
   //
@@ -296,6 +296,13 @@ message ListEventGroupsRequest {
     // A [DataProvider][] with no declared [EventGroupHierarchy][] has no
     // paths, so any prefix matches nothing.
     repeated EventGroup.EntityKey entity_path_starts_with = 13;
+
+    // Exclusive lower bound on [EventGroup.update_time][].
+    google.protobuf.Timestamp updated_after = 14
+        [(google.api.field_behavior) = OPTIONAL];
+    // Exclusive upper bound on [EventGroup.update_time][].
+    google.protobuf.Timestamp updated_before = 15
+        [(google.api.field_behavior) = OPTIONAL];
   }
   // Filter criteria for this request.
   //
@@ -315,6 +322,9 @@ message ListEventGroupsRequest {
       // [start_time][google.type.Interval.start_time] of
       // [EventGroup.data_availability_interval][].
       DATA_AVAILABILITY_START_TIME = 1;
+      // [EventGroup.update_time][]. Equal times are ordered by EventGroup ID,
+      // then DataProvider ID, from [EventGroup.name][].
+      UPDATE_TIME = 2;
     }
     // Field to order by.
     Field field = 1 [(google.api.field_behavior) = REQUIRED];
