@@ -1,0 +1,46 @@
+// Copyright 2026 The Cross-Media Measurement Authors
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package wfa.measurement.api.v2alpha;
+
+import "google/api/field_behavior.proto";
+import "wfa/measurement/api/v2alpha/measurement.proto";
+
+option java_package = "org.wfanet.measurement.api.v2alpha";
+option java_multiple_files = true;
+option java_outer_classname = "TrusTeeV2FulfillmentSpecProto";
+option go_package = "github.com/world-federation-of-advertisers/cross-media-measurement/cmms/apiv2alpha/cmmspb";
+
+// Values a `DataProvider` supplies alongside the frequency vector when it
+// fulfills a TrusTEE multimeasurement `Requisition`. Immutable.
+message TrusTeeV2FulfillmentSpec {
+  // A separate impression total over the whole population, rather than over
+  // the sampling interval the frequency vector covers. It can carry less noise
+  // than impressions computed from the frequency vector.
+  //
+  // The `DataProvider` supplies it before the Mill applies its release
+  // thresholds. The Mill uses the reported totals for a query with no grouping
+  // and no population filter when every contributing vector has one.
+  // Otherwise, it computes impressions from the frequency vectors.
+  //
+  // The Mill uses the value as sent and adds no noise to it. If the
+  // `DataProvider` has added noise, the Mill uses the variance in its
+  // `methodology` or computes it from the per-user clip there.
+  Measurement.Result.Impression impression = 1 [
+    (google.api.field_behavior) = OPTIONAL,
+    (google.api.field_behavior) = IMMUTABLE
+  ];
+}
