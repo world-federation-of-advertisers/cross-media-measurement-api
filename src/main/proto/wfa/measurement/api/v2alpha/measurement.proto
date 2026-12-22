@@ -75,7 +75,7 @@ message Measurement {
 
   // Unsigned `MeasurementSpec` for requisitions.
   //
-  // Set for a multimeasurement in place of `measurement_spec`.
+  // Set for a multi-measurement in place of `measurement_spec`.
   MeasurementSpec unsigned_measurement_spec = 14
       [(google.api.field_behavior) = IMMUTABLE];
 
@@ -133,7 +133,7 @@ message Measurement {
   // Map of `DataProvider` name to parameters for that `DataProvider`.
   //
   // Empty when `unsigned_measurement_spec` carries a `MultiMeasurementSpec`,
-  // where `multimeasurement` names the `DataProvider`s. Required otherwise.
+  // where `multi_measurement` names the `DataProvider`s. Required otherwise.
   //
   // This field will be deprecated in a future release.
   repeated DataProviderEntry data_providers = 4 [
@@ -141,9 +141,9 @@ message Measurement {
     (type.future_disposition) = DEPRECATED
   ];
 
-  // Parameters for a multimeasurement: one base vector per `Vector`, each
+  // Parameters for a multi-measurement: one base vector per `Vector`, each
   // fulfilled by its own `Requisition`, and a set of `Query`s over them.
-  message Multimeasurement {
+  message MultiMeasurement {
     // One `Requisition`, whose fulfillment returns one base vector.
     message Vector {
       // What `VectorSet.base_vectors` references. Assigned by the
@@ -158,7 +158,7 @@ message Measurement {
 
     // One `DataProvider` and every `Vector` it fulfills.
     //
-    // A multimeasurement signs nothing and encrypts nothing to the
+    // A multi-measurement signs nothing and encrypts nothing to the
     // `DataProvider`'s key, so no certificate or public key is carried here.
     message DataProviderVectors {
       // Resource name of the `DataProvider`.
@@ -189,9 +189,9 @@ message Measurement {
       (google.api.field_behavior) = UNORDERED_LIST
     ];
   }
-  // Parameters for a multimeasurement. Set if and only if
+  // Parameters for a multi-measurement. Set if and only if
   // `unsigned_measurement_spec` carries a `MultiMeasurementSpec`.
-  Multimeasurement multimeasurement = 13 [
+  MultiMeasurement multi_measurement = 13 [
     (google.api.field_behavior) = OPTIONAL,
     (google.api.field_behavior) = IMMUTABLE
   ];
@@ -375,12 +375,12 @@ message Measurement {
     // The population result.
     Population population = 5;
 
-    // Every cell of a multimeasurement.
+    // Every cell of a multi-measurement.
     //
     // One of these per `Measurement`, holding one `QueryResult` per `Query`.
     // A `QueryResult` states its query's id, grouping paths, fold point and
     // noise mechanisms once, and holds a `Cell` per grouping combination.
-    message MultimeasurementResult {
+    message MultiMeasurementResult {
       // The cells of one `Query`.
       message QueryResult {
         // The `Query.id` that produced these cells, echoed unchanged.
@@ -464,7 +464,7 @@ message Measurement {
 
         // The mechanism used to noise the reach of every cell of this query.
         //
-        // Per query rather than per multimeasurement: it follows the base
+        // Per query rather than per multi-measurement: it follows the base
         // vectors `Query.summands` reads, which differ between queries.
         ProtocolConfig.NoiseMechanism reach_noise_mechanism = 5
             [(google.api.field_behavior) = REQUIRED];
@@ -474,20 +474,20 @@ message Measurement {
         ProtocolConfig.NoiseMechanism frequency_noise_mechanism = 6
             [(google.api.field_behavior) = REQUIRED];
 
-        // The TrusTEE multimeasurement methodology that computed every cell of
+        // The TrusTEE multi-measurement methodology that computed every cell of
         // this query.
         TrusTeeV2Methodology trus_tee_v2 = 8
             [(google.api.field_behavior) = REQUIRED];
       }
-      // One entry per `Query` of the multimeasurement.
+      // One entry per `Query` of the multi-measurement.
       repeated QueryResult query_results = 1 [
         (google.api.field_behavior) = REQUIRED,
         (google.api.field_behavior) = UNORDERED_LIST
       ];
     }
-    // Every cell of a multimeasurement. Set if and only if the `Measurement`
-    // is a multimeasurement, in which case no other field of this `Result` is.
-    MultimeasurementResult multimeasurement_result = 6;
+    // Every cell of a multi-measurement. Set if and only if the `Measurement`
+    // is a multi-measurement, in which case no other field of this `Result` is.
+    MultiMeasurementResult multi_measurement_result = 6;
   }
 
   // Output message for a `Result`.
@@ -508,7 +508,7 @@ message Measurement {
 
     // The `Result` itself, neither signed nor encrypted.
     //
-    // Only populated when the `Result` type is a `MultimeasurementResult`, in
+    // Only populated when the `Result` type is a `MultiMeasurementResult`, in
     // which case `encrypted_result` is not populated.
     Result result = 4 [(google.api.field_behavior) = OPTIONAL];
 
