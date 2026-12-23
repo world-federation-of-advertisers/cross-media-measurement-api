@@ -310,7 +310,7 @@ message ListEventGroupsRequest {
   //     aip.dev/not-precedent: This API uses structured filters. --)
   Filter filter = 4;
 
-  // Whether to include EventGroups in the DELETED state.
+  // Whether to include `DELETED` [EventGroup][]s that match [filter][].
   bool show_deleted = 5;
 
   // Structure for ordering results.
