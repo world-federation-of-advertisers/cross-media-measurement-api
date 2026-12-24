@@ -116,27 +116,27 @@ message Requisition {
   SignedMessage signed_data_provider_public_key = 7
       [(google.api.field_behavior) = OUTPUT_ONLY, deprecated = true];
 
-  // Denormalized `encrypted_requisition_spec` field from the corresponding
-  // `DataProviderEntry` in `measurement`.
-  //
-  // A multi-measurement `Requisition` sets `requisition_spec` instead.
-  //
-  // This field will be deprecated in a future release.
-  EncryptedMessage encrypted_requisition_spec = 14 [
-    (google.api.field_behavior) = OUTPUT_ONLY,
-    (google.api.field_behavior) = IMMUTABLE,
-    (type.future_disposition) = DEPRECATED
-  ];
+  // The `RequisitionSpec` for this `Requisition`.
+  oneof spec {
+    // Denormalized `encrypted_requisition_spec` field from the corresponding
+    // `DataProviderEntry` in `measurement`.
+    //
+    // This field will be deprecated in a future release.
+    EncryptedMessage encrypted_requisition_spec = 14 [
+      (google.api.field_behavior) = OUTPUT_ONLY,
+      (google.api.field_behavior) = IMMUTABLE,
+      (type.future_disposition) = DEPRECATED
+    ];
 
-  // Denormalized `requisition_spec` field from the corresponding
-  // `Measurement.MultiMeasurement.Vector` in `measurement`.
-  //
-  // In plaintext. Set only for a multi-measurement `Requisition`, whose
-  // fulfillment carries no nonce.
-  RequisitionSpec requisition_spec = 19 [
-    (google.api.field_behavior) = OUTPUT_ONLY,
-    (google.api.field_behavior) = IMMUTABLE
-  ];
+    // Denormalized `requisition_spec` field from the corresponding
+    // `Measurement.MultiMeasurement.Vector` in `measurement`.
+    //
+    // In plaintext. Set only for a multi-measurement `Requisition`.
+    RequisitionSpec requisition_spec = 19 [
+      (google.api.field_behavior) = OUTPUT_ONLY,
+      (google.api.field_behavior) = IMMUTABLE
+    ];
+  }
 
   // Deprecated: Use `encrypted_requisition_spec`.
   //
