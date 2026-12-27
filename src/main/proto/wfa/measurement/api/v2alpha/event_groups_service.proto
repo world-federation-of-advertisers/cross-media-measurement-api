@@ -56,7 +56,7 @@ service EventGroups {
   // a `NOT_FOUND` error if the specified `EventGroup` does not exist.
   //
   // A hierarchy member's path and its configured metadata ID values cannot be
-  // changed. A request that changes them results in `INVALID_ARGUMENT`.
+  // changed. A request that changes them results in `FAILED_PRECONDITION`.
   // Updating a key owned by this `EventGroup`'s level changes the value its
   // descendants inherit. A value supplied for a key owned by another level
   // updates only this `EventGroup`'s local fallback.
@@ -298,6 +298,11 @@ message ListEventGroupsRequest {
     repeated EventGroup.EntityKey entity_path_starts_with = 13;
 
     // Exclusive lower bound on [EventGroup.update_time][].
+    //
+    // An ancestor update can change descendants' `effective_entity_metadata`
+    // without changing their [EventGroup.update_time][]. Refetch the subtree
+    // using [entity_path_starts_with][] and all affected [entity_type_in][]
+    // values, without update-time bounds.
     google.protobuf.Timestamp updated_after = 14
         [(google.api.field_behavior) = OPTIONAL];
     // Exclusive upper bound on [EventGroup.update_time][].
