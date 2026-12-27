@@ -277,7 +277,9 @@ message EventGroup {
   // Each entry's [entity_id][EntityKey.entity_id]
   // must match the metadata value at the corresponding level's
   // [id_entity_metadata_key][EventGroupHierarchy.Level.id_entity_metadata_key].
-  // A missing or invalid required path results in `INVALID_ARGUMENT`.
+  // A malformed path results in `INVALID_ARGUMENT`. Omitting a required path
+  // on create or supplying a path that conflicts with the configured hierarchy
+  // results in `FAILED_PRECONDITION`.
   // On create, a non-root [EventGroup][] in the hierarchy requires a
   // non-deleted parent at the parent path for the same [DataProvider][] and
   // [MeasurementConsumer][]. A missing or deleted parent results in
